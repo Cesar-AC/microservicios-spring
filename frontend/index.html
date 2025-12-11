@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesar AC Tech | Future of Electronics</title>
+    <meta name="description" content="Premium Technology E-commerce Store">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Cesar AC<span style="color:white; font-weight:300;">TECH</span></div>
+        <div class="nav-links">
+            <a href="#home">Inicio</a>
+            <a href="#products">Productos</a>
+            <a href="about.html">Nosotros</a>
+            <!-- Injected via auth.js if admin -->
+            <a href="admin.html" id="admin-link" style="display:none; color:var(--primary);">Admin</a>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>LA TECNOLOGÍA DEL <span>MAÑANA</span></h1>
+            <p>Descubre la colección más exclusiva de gadgets y periféricos de alto rendimiento.</p>
+            <a href="#products" class="btn-primary">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">Nuestra Colección</h2>
+        <div class="products-grid" id="products-container">
+            <!-- Products will be injected here via JS -->
+            <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                Cargando productos... (Asegúrate que el backend esté corriendo)
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay-bg" id="product-modal-bg" onclick="closeProductModal()"></div>
+    <div class="product-modal" id="product-modal">
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+        <div class="modal-image-col">
+            <img id="modal-img" src="" alt="Product Detail">
+        </div>
+        <div class="modal-info-col">
+            <div class="modal-tag">Cesar AC EXCLUSIVE</div>
+            <h2 class="modal-title" id="modal-title">Nombre del Producto</h2>
+            <h3 class="modal-price" id="modal-price">$0.00</h3>
+            <p class="modal-desc" id="modal-desc">Descripción detallada del producto...</p>
+            <div style="display:flex; gap:1rem;">
+                <button class="btn-primary" id="modal-add-btn">AÑADIR AL CARRITO</button>
+                <button class="btn-primary" style="background:transparent; border:1px solid white;"
+                    onclick="closeProductModal()">CERRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items injected here -->
+            <p style="text-align:center; color:#666; margin-top:2rem;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">PROCEDER AL PAGO</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Producto agregado al carrito</div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

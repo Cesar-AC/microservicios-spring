@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cesar AC Tech | Mis Pedidos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+            color: #00f3ff;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .order-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-COMPLETED {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+
+        .order-details p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #a0a0b0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Cesar AC<span style="color:white; font-weight:300;">TECH</span></div>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="#" onclick="logout()">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Volver a la tienda</a>
+        <h1>Historial de Pedidos</h1>
+        <div id="orders-container" class="orders-list">
+            <p>Cargando tus pedidos...</p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadOrders);
+
+        async function loadOrders() {
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/orders/user/${user.id}`);
+                if (!response.ok) throw new Error('Error recuperando pedidos');
+                const orders = await response.json();
+                renderOrders(orders);
+            } catch (error) {
+                console.error(error);
+                document.getElementById('orders-container').innerHTML = '<p>Error al cargar pedidos</p>';
+            }
+        }
+
+        function renderOrders(orders) {
+            const container = document.getElementById('orders-container');
+            if (orders.length === 0) {
+                container.innerHTML = '<p>No has realizado ninguna compra aún.</p>';
+                return;
+            }
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>Pedido #${order.id}</span>
+                        <span class="order-status status-${order.status}">${order.status}</span>
+                    </div>
+                    <div class="order-details">
+                        <p>Fecha: ${new Date(order.orderDate).toLocaleString()}</p>
+                        <p>Total: <strong style="color: #00f3ff; font-size:1.2rem;">$${order.totalAmount.toFixed(2)}</strong></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+
+</html>
